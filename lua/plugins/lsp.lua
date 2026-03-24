@@ -43,13 +43,7 @@ local function setup_servers()
         },
       },
     },
-    ruff_lsp = {
-      init_options = {
-        settings = {
-          args = {},
-        },
-      },
-    },
+    ruff = {},
     jsonls = {},
     yamlls = {},
     bashls = {},
@@ -101,7 +95,7 @@ local function setup_servers()
         client.server_capabilities.documentFormattingProvider = false
       end
 
-      if client.name == "ruff_lsp" then
+      if client.name == "ruff" then
         client.server_capabilities.hoverProvider = false
       end
 
@@ -121,7 +115,6 @@ end
 local function ensure_mason_tools()
   local packages = {
     "basedpyright",
-    "ruff-lsp",
     "json-lsp",
     "yaml-language-server",
     "bash-language-server",

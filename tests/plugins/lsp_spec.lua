@@ -16,7 +16,7 @@ describe("LSP integration", function()
     assert.is_not_nil(find_plugin("mfussenegger/nvim-lint"))
   end)
 
-  it("pins basedpyright and ruff_lsp through mason-lspconfig setup", function()
+  it("pins basedpyright and ruff through mason-lspconfig setup", function()
     local created_autocmd
     local recorded = {}
     local original_cmp = package.loaded["cmp_nvim_lsp"]
@@ -57,7 +57,7 @@ describe("LSP integration", function()
 
     assert.is_true(ok, err)
     assert.is_true(vim.tbl_contains(recorded, "basedpyright"))
-    assert.is_true(vim.tbl_contains(recorded, "ruff_lsp"))
+    assert.is_true(vim.tbl_contains(recorded, "ruff"))
     assert.is_function(created_autocmd)
   end)
 
